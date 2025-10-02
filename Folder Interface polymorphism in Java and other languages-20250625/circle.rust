@@ -1,0 +1,36 @@
+use std::fmt;
+
+struct Figure { border: f32 }
+
+impl Figure {
+  fn new(b: f32) -> Self {
+    Figure { border: b }
+  }
+}
+
+impl fmt::Display for Figure {
+  fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    write!(f, "figure border={}", self.border)
+  }
+}
+
+struct Circle { border: f32, radius: f32 }
+
+impl Circle {
+  fn new(b: f32, r: f32) -> Self {
+    Circle { border: b, radius: r }
+  }
+}
+
+impl fmt::Display for Circle {
+  fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    write!(f, "circle border={} radius={}", self.border, self.radius)
+  }
+}
+
+fn main() {
+  let x: Box<dyn fmt::Display> = Box::new(Figure::new(0.6)); // fmt::Display trait
+  println!("{}", x);
+  let y: Box<dyn fmt::Display> = Box::new(Circle::new(0.8, 1.2));
+  println!("{}", y);
+}
